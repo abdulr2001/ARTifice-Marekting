@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARTifice Marketing Studio — Meta & Google Ads for E-commerce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --orange:#FF7A00;
+  --orange-light:#FFF0E0;
+  --orange-mid:#FF9933;
+  --cyan:#00C5C8;
+  --cyan-light:#E0FAFA;
+  --dark:#0F0F0F;
+  --dark2:#181818;
+  --dark3:#242424;
+  --white:#FAFAF8;
+  --gray:#6B6B6B;
+  --gray-light:#F2F1EC;
+  --border:#E8E7E1;
+  --syne:'Syne',sans-serif;
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--white);color:var(--dark);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+
+/* ---- NAV ---- */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(250,250,248,0.92);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  padding:0 5vw;
+  display:flex;align-items:center;justify-content:space-between;
+  height:64px;
+}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-svg{width:38px;height:38px;}
+.nav-wordmark{font-family:var(--syne);font-size:17px;font-weight:800;color:var(--dark);letter-spacing:-.02em;}
+.nav-wordmark span{color:var(--orange);}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-size:14px;font-weight:400;color:var(--gray);text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--dark);}
+.nav-cta{background:var(--orange)!important;color:#fff!important;padding:9px 22px!important;border-radius:100px;font-weight:500!important;transition:background .2s!important;}
+.nav-cta:hover{background:#d96600!important;}
+
+/* ---- HERO ---- */
+.hero{
+  position:relative;
+  min-height:94vh;
+  display:flex;align-items:center;
+  padding:80px 5vw 80px;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background: radial-gradient(ellipse 60% 70% at 70% 50%, #FFF0E0 0%, transparent 65%),
+              radial-gradient(ellipse 40% 50% at 20% 80%, #E0FAFA 0%, transparent 60%);
+  z-index:0;
+}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:.35;z-index:0;}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;width:100%;max-width:1140px;margin:0 auto;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);color:var(--orange);font-family:var(--syne);font-size:12px;font-weight:600;padding:7px 16px;border-radius:100px;margin-bottom:28px;box-shadow:0 2px 12px rgba(255,122,0,.1);}
+.hero-badge::before{content:'';width:7px;height:7px;background:var(--orange);border-radius:50%;}
+h1{font-family:var(--syne);font-size:clamp(40px,5vw,64px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:22px;}
+h1 .accent{color:var(--orange);}
+h1 .accent2{color:var(--cyan);font-family:var(--serif);font-weight:400;font-style:italic;}
+.hero-sub{font-size:17px;color:var(--gray);line-height:1.7;max-width:480px;margin-bottom:36px;}
+.hero-sub strong{color:var(--dark);font-weight:500;}
+.btn-row{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-primary{background:var(--orange);color:#fff;padding:15px 30px;border-radius:100px;font-family:var(--syne);font-size:14px;font-weight:700;text-decoration:none;transition:all .2s;display:inline-block;letter-spacing:.02em;}
+.btn-primary:hover{background:#d96600;transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,122,0,.3);}
+.btn-ghost{background:transparent;color:var(--dark);padding:15px 30px;border-radius:100px;border:1.5px solid var(--border);font-family:var(--syne);font-size:14px;font-weight:600;text-decoration:none;transition:all .2s;display:inline-block;}
+.btn-ghost:hover{border-color:var(--dark);}
+
+/* HERO VISUAL */
+.hero-visual{position:relative;}
+.hero-card{
+  background:var(--dark);
+  border-radius:28px;
+  padding:32px;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+.hero-card::before{
+  content:'';
+  position:absolute;top:-60px;right:-60px;
+  width:200px;height:200px;
+  background:radial-gradient(circle,rgba(255,122,0,.25) 0%,transparent 70%);
+}
+.hero-card::after{
+  content:'';
+  position:absolute;bottom:-40px;left:-40px;
+  width:160px;height:160px;
+  background:radial-gradient(circle,rgba(0,197,200,.2) 0%,transparent 70%);
+}
+.hc-top{display:flex;align-items:center;gap:14px;margin-bottom:24px;position:relative;z-index:1;}
+.hc-avatar{width:48px;height:48px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.hc-info .name{font-family:var(--syne);font-size:15px;font-weight:700;}
+.hc-info .role{font-size:13px;color:#888;}
+.hc-badge{margin-left:auto;background:rgba(0,197,200,.15);border:1px solid rgba(0,197,200,.3);color:var(--cyan);font-size:11px;font-weight:600;padding:4px 12px;border-radius:100px;font-family:var(--syne);}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:16px;overflow:hidden;position:relative;z-index:1;}
+.stat-cell{background:#1E1E1E;padding:20px 18px;}
+.stat-num{font-family:var(--syne);font-size:30px;font-weight:800;line-height:1;margin-bottom:4px;}
+.stat-num .o{color:var(--orange);}
+.stat-num .c{color:var(--cyan);}
+.stat-lbl{font-size:11px;color:#666;line-height:1.4;}
+/* floating badges */
+.float-badge{
+  position:absolute;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:10px 16px;
+  display:flex;align-items:center;gap:10px;
+  box-shadow:0 8px 32px rgba(0,0,0,.1);
+  font-family:var(--sans);
+  animation:floaty 4s ease-in-out infinite;
+  z-index:2;
+}
+.float-badge.fb1{top:-18px;right:20px;animation-delay:0s;}
+.float-badge.fb2{bottom:-18px;left:10px;animation-delay:2s;}
+.fb-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.fb-text .val{font-size:14px;font-weight:500;color:var(--dark);}
+.fb-text .sub{font-size:11px;color:var(--gray);}
+@keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+/* ---- MARQUEE ---- */
+.marquee-wrap{background:var(--orange);padding:14px 0;overflow:hidden;}
+.marquee-track{display:flex;gap:0;white-space:nowrap;animation:marquee 22s linear infinite;}
+.marquee-item{font-family:var(--syne);font-size:13px;font-weight:700;color:#fff;letter-spacing:.08em;text-transform:uppercase;padding:0 32px;display:flex;align-items:center;gap:12px;}
+.marquee-item::after{content:'✦';color:rgba(255,255,255,.5);}
+@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ---- SECTION COMMON ---- */
+section{padding:100px 5vw;}
+.si{max-width:1140px;margin:0 auto;}
+.s-tag{font-family:var(--syne);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-bottom:14px;}
+h2{font-family:var(--syne);font-size:clamp(32px,4vw,52px);font-weight:800;line-height:1.05;letter-spacing:-.025em;margin-bottom:14px;}
+h2 em{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--orange);}
+h2 .c{color:var(--cyan);}
+.s-intro{font-size:17px;color:var(--gray);max-width:540px;margin-bottom:56px;line-height:1.7;}
+
+/* ---- RESULTS ---- */
+.results-bg{background:var(--dark);}
+.results-bg .s-tag{color:var(--cyan);}
+.results-bg h2{color:#fff;}
+.results-bg .s-intro{color:#888;}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px;}
+.rc{
+  background:#1A1A1A;
+  padding:32px 28px;
+  position:relative;
+  transition:background .2s;
+  cursor:default;
+}
+.rc:hover{background:#222;}
+.rc-cat{font-family:var(--syne);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:20px;}
+.rc-num{font-family:var(--syne);font-size:52px;font-weight:800;color:#fff;line-height:1;margin-bottom:10px;letter-spacing:-.03em;}
+.rc-num .o{color:var(--orange);}
+.rc-num .c{color:var(--cyan);}
+.rc-desc{font-size:13px;color:#666;line-height:1.6;margin-bottom:18px;}
+.rc-brand{font-family:var(--syne);font-size:11px;font-weight:600;color:#444;letter-spacing:.06em;text-transform:uppercase;border-top:1px solid #2A2A2A;padding-top:14px;}
+/* number SVG bar accent */
+.rc::after{content:'';position:absolute;bottom:0;left:0;width:3px;height:0;background:var(--orange);transition:height .3s;}
+.rc:hover::after{height:100%;}
+
+/* ---- SERVICES ---- */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+.sc{
+  border:1.5px solid var(--border);
+  border-radius:20px;
+  padding:32px;
+  position:relative;
+  overflow:hidden;
+  transition:border-color .2s,transform .2s;
+  background:#fff;
+}
+.sc:hover{border-color:var(--orange);transform:translateY(-4px);}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--orange),var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.sc:hover::before{transform:scaleX(1);}
+.sc-icon{width:48px;height:48px;border-radius:12px;background:var(--orange-light);display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
+.sc-icon svg{width:24px;height:24px;}
+.sc-title{font-family:var(--syne);font-size:18px;font-weight:700;margin-bottom:10px;}
+.sc-desc{font-size:14px;color:var(--gray);line-height:1.65;margin-bottom:18px;}
+.sc-price{font-family:var(--syne);font-size:13px;font-weight:700;color:var(--orange);border-top:1px solid var(--border);padding-top:14px;}
+
+/* ---- WHY US / ILLUSTRATION SECTION ---- */
+.why-bg{background:var(--gray-light);}
+.why-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.why-illus{position:relative;display:flex;align-items:center;justify-content:center;}
+.why-illus svg{width:100%;max-width:420px;}
+.why-points{display:flex;flex-direction:column;gap:24px;margin-top:36px;}
+.wp{display:flex;gap:16px;align-items:flex-start;}
+.wp-icon{width:40px;height:40px;background:var(--orange-light);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.wp-icon svg{width:18px;height:18px;stroke:var(--orange);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.wp-title{font-family:var(--syne);font-size:15px;font-weight:700;margin-bottom:4px;}
+.wp-desc{font-size:14px;color:var(--gray);line-height:1.55;}
+
+/* ---- PROCESS ---- */
+.process-bg{background:var(--dark);}
+.process-bg .s-tag{color:var(--orange);}
+.process-bg h2{color:#fff;}
+.process-bg .s-intro{color:#888;}
+.process-row{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;}
+.process-row::before{content:'';position:absolute;top:32px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,var(--orange),var(--cyan));z-index:0;}
+.ps{text-align:center;padding:24px 16px;position:relative;z-index:1;}
+.ps-num{font-family:var(--syne);font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--orange);margin-bottom:16px;}
+.ps-circle{width:64px;height:64px;border-radius:50%;background:#1E1E1E;border:2px solid var(--orange);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;position:relative;}
+.ps-circle svg{width:24px;height:24px;stroke:var(--orange);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.ps-title{font-family:var(--syne);font-size:14px;font-weight:700;color:#fff;margin-bottom:6px;}
+.ps-desc{font-size:12px;color:#666;line-height:1.5;}
+
+/* ---- TESTIMONIALS ---- */
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.tc{background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:30px;}
+.tc-stars{color:var(--orange);font-size:16px;margin-bottom:16px;letter-spacing:3px;}
+.tc-quote{font-size:15px;color:var(--dark);line-height:1.7;margin-bottom:22px;font-style:italic;}
+.tc-author{display:flex;align-items:center;gap:12px;}
+.tc-av{width:38px;height:38px;border-radius:50%;background:var(--orange-light);color:var(--orange);font-family:var(--syne);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.tc-name{font-family:var(--syne);font-size:14px;font-weight:700;}
+.tc-role{font-size:12px;color:var(--gray);}
+
+/* ---- PRICING ---- */
+.pricing-bg{background:var(--dark);}
+.pricing-bg .s-tag{color:var(--cyan);}
+.pricing-bg h2{color:#fff;}
+.pricing-bg .s-intro{color:#888;}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.pc{border:1px solid #2A2A2A;border-radius:20px;padding:32px;position:relative;background:#1A1A1A;}
+.pc.hot{background:#1E1A16;border-color:var(--orange);}
+.pc-hot-tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--orange);color:#fff;font-family:var(--syne);font-size:11px;font-weight:700;padding:4px 16px;border-radius:100px;white-space:nowrap;letter-spacing:.04em;}
+.pc-name{font-family:var(--syne);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#666;margin-bottom:14px;}
+.pc-price{font-family:var(--syne);font-size:46px;font-weight:800;color:#fff;line-height:1;margin-bottom:4px;}
+.pc.hot .pc-price{color:var(--orange);}
+.pc-period{font-size:13px;color:#555;margin-bottom:24px;}
+.pc-feats{list-style:none;margin-bottom:28px;}
+.pc-feats li{font-size:13px;color:#888;padding:8px 0;border-bottom:1px solid #2A2A2A;display:flex;align-items:flex-start;gap:10px;line-height:1.4;}
+.pc-feats li::before{content:'✦';color:var(--orange);font-size:10px;flex-shrink:0;margin-top:2px;}
+.pc.hot .pc-feats li{color:#ccc;}
+.pc-btn{display:block;text-align:center;padding:13px;border-radius:100px;font-family:var(--syne);font-size:13px;font-weight:700;text-decoration:none;border:1.5px solid #333;color:#888;transition:all .2s;letter-spacing:.04em;}
+.pc.hot .pc-btn{background:var(--orange);border-color:var(--orange);color:#fff;}
+.pc-btn:hover{border-color:var(--orange);color:var(--orange);}
+.pc.hot .pc-btn:hover{background:#d96600;border-color:#d96600;color:#fff;}
+
+/* ---- CONTACT ---- */
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.contact-info h2{margin-bottom:16px;}
+.contact-info p{font-size:16px;color:var(--gray);line-height:1.7;margin-bottom:32px;}
+.cd{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--border);}
+.cd-icon{width:42px;height:42px;background:var(--orange-light);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cd-icon svg{width:18px;height:18px;stroke:var(--orange);fill:none;stroke-width:2;stroke-linecap:round;}
+.cd-lbl{font-size:12px;color:var(--gray);}
+.cd-val{font-family:var(--syne);font-size:14px;font-weight:600;color:var(--dark);}
+.contact-form{background:var(--gray-light);border-radius:24px;padding:36px;}
+.fg{margin-bottom:16px;}
+.fg label{display:block;font-family:var(--syne);font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:7px;color:var(--dark);}
+.fg input,.fg textarea,.fg select{width:100%;padding:13px 16px;border:1.5px solid var(--border);border-radius:10px;font-family:var(--sans);font-size:15px;background:#fff;color:var(--dark);outline:none;transition:border-color .2s;appearance:none;}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--orange);}
+.fg textarea{resize:vertical;min-height:110px;}
+.f-submit{width:100%;background:var(--orange);color:#fff;border:none;padding:15px;border-radius:100px;font-family:var(--syne);font-size:14px;font-weight:700;cursor:pointer;transition:background .2s;letter-spacing:.04em;}
+.f-submit:hover{background:#d96600;}
+.f-ok{display:none;text-align:center;padding:18px;background:var(--cyan-light);border-radius:12px;color:#007A7C;font-family:var(--syne);font-weight:700;font-size:14px;margin-top:12px;}
+.f-err{display:none;text-align:center;padding:14px;background:#FDE8E8;border-radius:10px;color:#A32D2D;font-size:13px;margin-top:10px;}
+
+/* ---- FOOTER ---- */
+.site-footer{background:var(--dark2);border-top:1px solid #222;padding:40px 5vw;}
+.footer-inner{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.footer-brand{font-family:var(--syne);font-size:16px;font-weight:800;color:#fff;}
+.footer-brand span{color:var(--orange);}
+.footer-links{display:flex;gap:24px;list-style:none;}
+.footer-links a{font-size:13px;color:#555;text-decoration:none;transition:color .2s;}
+.footer-links a:hover{color:#fff;}
+.footer-copy{font-size:12px;color:#444;width:100%;text-align:center;padding-top:20px;border-top:1px solid #222;margin-top:20px;}
+
+/* ---- MOBILE ---- */
+@media(max-width:900px){
+  .hero-inner,.why-inner,.contact-inner{grid-template-columns:1fr;gap:48px;}
+  .pg{grid-template-columns:1fr;}
+  .tg{grid-template-columns:1fr;}
+  .process-row{grid-template-columns:1fr 1fr;gap:16px;}
+  .process-row::before{display:none;}
+  .nav-links{display:none;}
+  section{padding:64px 5vw;}
+  .hero{min-height:auto;padding:48px 5vw;}
+}
+@media(max-width:480px){
+  .process-row{grid-template-columns:1fr;}
+  .results-grid{grid-template-columns:1fr;}
+}
+
+/* ---- ANIMATIONS ---- */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <!-- Inline logo recreation -->
+    <svg class="nav-logo-svg" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M19 4 C28.4 4 34 10.5 34 19" stroke="#333" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <path d="M19 34 C9.6 34 4 27.5 4 19" stroke="#333" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <text x="6" y="23" font-family="serif" font-size="12" font-weight="700" fill="#FF7A00">AR</text>
+      <path d="M16 12 Q19 8 22 12" stroke="#00C5C8" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    </svg>
+    <span class="nav-wordmark"><span>ART</span>ifice</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#results">Results</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact" class="nav-cta">Get a free audit</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">Accepting new clients · Est. 2024</div>
+      <h1>We turned <span class="accent">15,804 clicks</span><br>at <span class="accent2">£0.04 each</span><br>for a UK brand.</h1>
+      <p class="hero-sub">ARTifice Marketing Studio builds paid ad systems for e-commerce brands that <strong>scale revenue</strong> — not just impressions. Meta Ads, Google Ads, and conversion-focused media buying.</p>
+      <div class="btn-row">
+        <a href="#contact" class="btn-primary">Get a free audit →</a>
+        <a href="#results" class="btn-ghost">See our results</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <!-- Floating badge top -->
+      <div class="float-badge fb1">
+        <div class="fb-icon" style="background:#FFF0E0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF7A00" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="fb-text">
+          <div class="val">9.39x ROAS</div>
+          <div class="sub">Home décor brand</div>
+        </div>
+      </div>
+      <!-- Main card -->
+      <div class="hero-card">
+        <div class="hc-top">
+          <div class="hc-avatar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <div class="hc-info">
+            <div class="name">ARTifice Marketing Studio</div>
+            <div class="role">Paid Ads · E-commerce Growth</div>
+          </div>
+          <div class="hc-badge">100% JSS</div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <div class="stat-num"><span class="o">9.39</span>x</div>
+            <div class="stat-lbl">Blended ROAS<br>Meta Ads</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num">£<span class="c">0.04</span></div>
+            <div class="stat-lbl">Avg. CPC<br>15,804 clicks</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num"><span class="o">58</span>%</div>
+            <div class="stat-lbl">Conv. rate<br>Google App Campaign</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num">$<span class="c">3.5</span>K</div>
+            <div class="stat-lbl">GMV in 28 days<br>Beauty brand</div>
+          </div>
+        </div>
+      </div>
+      <!-- Floating badge bottom -->
+      <div class="float-badge fb2">
+        <div class="fb-icon" style="background:#E0FAFA;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00C5C8" stroke-width="2" stroke-linecap="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div class="fb-text">
+          <div class="val">5-Star Reviews</div>
+          <div class="sub">Verified on Upwork</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Meta Ads</span>
+    <span class="marquee-item">Google Ads</span>
+    <span class="marquee-item">ROAS Optimisation</span>
+    <span class="marquee-item">E-commerce Growth</span>
+    <span class="marquee-item">Conversion Rate Optimisation</span>
+    <span class="marquee-item">Campaign Audits</span>
+    <span class="marquee-item">Media Buying</span>
+    <span class="marquee-item">TikTok Shop</span>
+    <span class="marquee-item">Meta Ads</span>
+    <span class="marquee-item">Google Ads</span>
+    <span class="marquee-item">ROAS Optimisation</span>
+    <span class="marquee-item">E-commerce Growth</span>
+    <span class="marquee-item">Conversion Rate Optimisation</span>
+    <span class="marquee-item">Campaign Audits</span>
+    <span class="marquee-item">Media Buying</span>
+    <span class="marquee-item">TikTok Shop</span>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<section class="results-bg" id="results">
+  <div class="si">
+    <div class="s-tag">Proven results</div>
+    <h2>Numbers that don't <em>lie.</em></h2>
+    <p class="s-intro">Every stat below is from a real campaign, a real client, a real budget. No fabricated case studies. No cherry-picked screenshots.</p>
+    <div class="results-grid fade-up">
+      <div class="rc">
+        <div class="rc-cat">Meta Ads · UK Clothing · Full-Funnel</div>
+        <div class="rc-num">£<span class="c">0.04</span></div>
+        <div class="rc-desc">Average cost-per-click across 9 psychology-driven Meta campaigns. 15,804 total clicks. 6.32% average CTR. Full-funnel architecture from cold audiences to retargeting.</div>
+        <div class="rc-brand">Neon Brothers · UK</div>
+      </div>
+      <div class="rc">
+        <div class="rc-cat">Meta Ads · Home Décor · eCommerce</div>
+        <div class="rc-num"><span class="o">9.39</span>x</div>
+        <div class="rc-desc">Blended ROAS across 9 active campaigns. $72 in ad spend returned $673 in revenue. One underperforming campaign caught and paused before it drained the budget.</div>
+        <div class="rc-brand">De Spirit of Light</div>
+      </div>
+      <div class="rc">
+        <div class="rc-cat">Google App Campaign · UAC Rebuild</div>
+        <div class="rc-num"><span class="o">58</span>%</div>
+        <div class="rc-desc">Conversion rate on a Google App Campaign rebuilt from scratch. Industry average: 2–5%. Inherited a broken structure. Diagnosed 3 core issues. Rebuilt it. 35.1K installs. CPA slashed.</div>
+        <div class="rc-brand">Google UAC Campaign</div>
+      </div>
+      <div class="rc">
+        <div class="rc-cat">TikTok Shop · Beauty · Organic</div>
+        <div class="rc-num">$<span class="c">3,579</span></div>
+        <div class="rc-desc">GMV in 28 days for a beauty brand. 208 customers, 36K+ visitors. Zero paid ads, zero influencer spend. 100% organic TikTok Shop strategy and product listing optimisation.</div>
+        <div class="rc-brand">Rise Smart Ltd</div>
+      </div>
+      <div class="rc">
+        <div class="rc-cat">Organic SEO · UK Fashion · 16 Months</div>
+        <div class="rc-num">1.11<span class="o">M</span></div>
+        <div class="rc-desc">Impressions over 16 months for a UK fashion eCommerce brand built from zero domain authority. 38.2K total clicks through organic Google SEO alone.</div>
+        <div class="rc-brand">Broken Planet · UK</div>
+      </div>
+      <div class="rc">
+        <div class="rc-cat">Multi-Channel · US Dropshipping</div>
+        <div class="rc-num">$<span class="c">2,389</span></div>
+        <div class="rc-desc">TikTok Shop GMV with 32,978 visitors. 12.4K Google clicks at avg. position 6.8. Built entirely on organic channels — no paid ad budget on either platform.</div>
+        <div class="rc-brand">Eleven Edge · US</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="si">
+    <div class="s-tag">What we do</div>
+    <h2>Services built for <em>revenue.</em></h2>
+    <p class="s-intro">We don't do everything. We specialise in the channels that move money — paid ads, conversion, and the systems that connect them.</p>
+    <div class="services-grid fade-up">
+      <div class="sc">
+        <div class="sc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FF7A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="sc-title">Meta Ads (Facebook & Instagram)</div>
+        <div class="sc-desc">Full-funnel campaign architecture — cold, warm, and retargeting. Pixel setup, creative strategy, A/B testing, and daily optimisation that actually moves the needle.</div>
+        <div class="sc-price">From $200 fixed · or $18/hr</div>
+      </div>
+      <div class="sc">
+        <div class="sc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FF7A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </div>
+        <div class="sc-title">Google Ads (Search, Shopping, Display)</div>
+        <div class="sc-desc">High-intent keyword campaigns, Shopping campaigns, and Display retargeting. Tight ad group structure, negative keyword lists, and conversion tracking via GTM.</div>
+        <div class="sc-price">From $180 fixed · or $18/hr</div>
+      </div>
+      <div class="sc">
+        <div class="sc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FF7A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="sc-title">Ad Account Audit</div>
+        <div class="sc-desc">We go through your entire account and hand you a 10-point prioritised action plan — what to fix, what to scale, what to kill. PDF report + Loom walkthrough.</div>
+        <div class="sc-price">$75 flat · delivered in 3 days</div>
+      </div>
+      <div class="sc">
+        <div class="sc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FF7A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="sc-title">Monthly Management</div>
+        <div class="sc-desc">Daily monitoring, weekly plain-English reports, creative refresh, and real-time budget reallocation. We check your account every day — not once a week.</div>
+        <div class="sc-price">From $400/month</div>
+      </div>
+      <div class="sc">
+        <div class="sc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FF7A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div class="sc-title">Conversion Rate Optimisation</div>
+        <div class="sc-desc">Traffic without conversions is just cost. We find exactly where buyers are dropping off — landing pages, checkout flows, product pages — and fix it.</div>
+        <div class="sc-price">Included in management packages</div>
+      </div>
+      <div class="sc">
+        <div class="sc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FF7A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+        </div>
+        <div class="sc-title">Free 15-Min Strategy Call</div>
+        <div class="sc-desc">Tell us what's not working. We'll tell you why and what we'd do about it — honestly. No pitch, no pressure. If we can't help, we'll say so.</div>
+        <div class="sc-price">Free · no commitment</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-bg" id="why">
+  <div class="si">
+    <div class="why-inner">
+      <!-- Illustration -->
+      <div class="why-illus fade-up">
+        <svg viewBox="0 0 420 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background circle -->
+          <circle cx="210" cy="190" r="160" fill="#FFF0E0" opacity=".5"/>
+          <!-- Desk -->
+          <rect x="80" y="270" width="260" height="12" rx="6" fill="#E8E7E1"/>
+          <rect x="100" y="282" width="10" height="60" rx="5" fill="#E8E7E1"/>
+          <rect x="310" y="282" width="10" height="60" rx="5" fill="#E8E7E1"/>
+          <!-- Monitor -->
+          <rect x="130" y="170" width="160" height="105" rx="10" fill="#1A1A1A"/>
+          <rect x="140" y="180" width="140" height="86" rx="6" fill="#242424"/>
+          <!-- Chart bars on monitor -->
+          <rect x="155" y="230" width="16" height="30" rx="3" fill="#FF7A00" opacity=".8"/>
+          <rect x="178" y="215" width="16" height="45" rx="3" fill="#FF7A00"/>
+          <rect x="201" y="205" width="16" height="55" rx="3" fill="#00C5C8"/>
+          <rect x="224" y="195" width="16" height="65" rx="3" fill="#FF7A00"/>
+          <rect x="247" y="210" width="16" height="50" rx="3" fill="#00C5C8" opacity=".7"/>
+          <!-- monitor stand -->
+          <rect x="200" y="275" width="20" height="10" rx="2" fill="#333"/>
+          <rect x="185" y="283" width="50" height="6" rx="3" fill="#333"/>
+          <!-- Character body -->
+          <ellipse cx="210" cy="145" rx="26" ry="26" fill="#FBBF7C"/>
+          <!-- hair -->
+          <path d="M185 130 Q210 110 235 130" fill="#333" stroke="none"/>
+          <rect x="184" y="126" width="8" height="16" rx="4" fill="#333"/>
+          <!-- eyes -->
+          <circle cx="202" cy="142" r="3" fill="#333"/>
+          <circle cx="218" cy="142" r="3" fill="#333"/>
+          <!-- smile -->
+          <path d="M203 152 Q210 158 217 152" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- body / shirt -->
+          <path d="M180 185 Q185 165 210 162 Q235 165 240 185 L245 270 L175 270 Z" fill="#FF7A00"/>
+          <!-- collar -->
+          <path d="M202 163 L210 178 L218 163" fill="#fff"/>
+          <!-- arms -->
+          <path d="M180 185 Q160 200 155 220" stroke="#FBBF7C" stroke-width="14" stroke-linecap="round" fill="none"/>
+          <path d="M240 185 Q260 200 265 220" stroke="#FBBF7C" stroke-width="14" stroke-linecap="round" fill="none"/>
+          <!-- hands holding keyboard suggestion -->
+          <ellipse cx="153" cy="225" rx="10" ry="8" fill="#FBBF7C"/>
+          <ellipse cx="267" cy="225" rx="10" ry="8" fill="#FBBF7C"/>
+          <!-- floating stars -->
+          <text x="290" y="140" font-size="20" fill="#FF7A00" opacity=".8">✦</text>
+          <text x="100" y="155" font-size="14" fill="#00C5C8" opacity=".7">✦</text>
+          <text x="320" y="200" font-size="10" fill="#FF7A00" opacity=".5">✦</text>
+          <!-- speech bubble -->
+          <rect x="268" y="95" width="120" height="55" rx="12" fill="#fff" stroke="#E8E7E1" stroke-width="1.5"/>
+          <path d="M278 150 L268 165 L290 150" fill="#fff" stroke="#E8E7E1" stroke-width="1.5"/>
+          <text x="278" y="118" font-family="sans-serif" font-size="11" fill="#FF7A00" font-weight="700">9.39x ROAS</text>
+          <text x="278" y="134" font-family="sans-serif" font-size="10" fill="#666">delivered ✓</text>
+        </svg>
+      </div>
+      <!-- Points -->
+      <div>
+        <div class="s-tag">Why ARTifice</div>
+        <h2>We treat your budget like <em>our own.</em></h2>
+        <div class="why-points fade-up">
+          <div class="wp">
+            <div class="wp-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+            <div>
+              <div class="wp-title">Daily monitoring — not weekly check-ins</div>
+              <div class="wp-desc">We're in your account every single day. If something drops on Tuesday, it's fixed by Wednesday — not mentioned in the next Friday report.</div>
+            </div>
+          </div>
+          <div class="wp">
+            <div class="wp-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+            <div>
+              <div class="wp-title">Speed is our edge</div>
+              <div class="wp-desc">Most agencies review weekly and act monthly. We review daily and act the same day. In paid ads, speed is profit.</div>
+            </div>
+          </div>
+          <div class="wp">
+            <div class="wp-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+            <div>
+              <div class="wp-title">Plain English reports — zero vanity metrics</div>
+              <div class="wp-desc">Every weekly report tells you one thing clearly: did your ad spend make you money? ROAS, CPA, revenue. That's it.</div>
+            </div>
+          </div>
+          <div class="wp">
+            <div class="wp-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+            <div>
+              <div class="wp-title">Results-first, always</div>
+              <div class="wp-desc">We've delivered 9.39x ROAS, 58% Google conversion rates, and £0.04 CPCs. Our track record speaks — no promises, just proof.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-bg" id="process">
+  <div class="si">
+    <div class="s-tag">How we work</div>
+    <h2 style="color:#fff;">No <em>set and forget.</em> Ever.</h2>
+    <p class="s-intro">Five deliberate steps. Every decision data-backed. Every dollar tracked.</p>
+    <div class="process-row fade-up">
+      <div class="ps">
+        <div class="ps-num">STEP 01</div>
+        <div class="ps-circle">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </div>
+        <div class="ps-title">Deep Audit</div>
+        <div class="ps-desc">We review your account, goals, product, and ideal customer before touching a single setting.</div>
+      </div>
+      <div class="ps">
+        <div class="ps-num">STEP 02</div>
+        <div class="ps-circle">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <div class="ps-title">Campaign Architecture</div>
+        <div class="ps-desc">Funnel built around your buyers — cold, warm, and retargeting layers. No generic templates.</div>
+      </div>
+      <div class="ps">
+        <div class="ps-num">STEP 03</div>
+        <div class="ps-circle">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div class="ps-title">Creative Direction</div>
+        <div class="ps-desc">Ad copy and creative briefs written specifically for your audience and product — not a template.</div>
+      </div>
+      <div class="ps">
+        <div class="ps-num">STEP 04</div>
+        <div class="ps-circle">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="ps-title">Daily Optimisation</div>
+        <div class="ps-desc">Losers paused fast. Winners scaled hard. Budget moved in real time — not in the next review.</div>
+      </div>
+      <div class="ps">
+        <div class="ps-num">STEP 05</div>
+        <div class="ps-circle">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div class="ps-title">Weekly Reporting</div>
+        <div class="ps-desc">Plain English. ROAS, CPA, revenue. No vanity metrics. You always know where every dollar went.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="si">
+    <div class="s-tag">Client reviews</div>
+    <h2>What our clients <em>say.</em></h2>
+    <p class="s-intro">Two completed Upwork contracts. Two 5-star reviews. 100% Job Success Score from day one.</p>
+    <div class="tg fade-up">
+      <div class="tc">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-quote">"Outstanding work! Delivered high-performing Meta & Google Ads campaigns with precision, creativity, and clear ROI. Communication was smooth, deadlines were met, and results exceeded expectations. Highly recommended!"</p>
+        <div class="tc-author">
+          <div class="tc-av">C</div>
+          <div>
+            <div class="tc-name">Verified Upwork Client</div>
+            <div class="tc-role">Expert Digital Marketer — Meta & Google Ads Campaigns</div>
+          </div>
+        </div>
+      </div>
+      <div class="tc">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-quote">"Delivered outstanding results with a strategic and data-driven approach to social media marketing. Significantly improved engagement, brand visibility, and conversions for our e-commerce store. Highly professional, proactive, and easy to work with."</p>
+        <div class="tc-author">
+          <div class="tc-av">E</div>
+          <div>
+            <div class="tc-name">Verified Upwork Client</div>
+            <div class="tc-role">Social Media Marketing Manager — E-commerce Brand</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-bg" id="pricing">
+  <div class="si">
+    <div class="s-tag">Transparent pricing</div>
+    <h2 style="color:#fff;">Simple, <em>honest</em> pricing.</h2>
+    <p class="s-intro">No long-term contracts on first engagements. Ad spend goes directly to the platform. Our fee covers strategy and execution only.</p>
+    <div class="pg fade-up">
+      <div class="pc">
+        <div class="pc-name">Audit</div>
+        <div class="pc-price">$75</div>
+        <div class="pc-period">One-time · delivered in 3 days</div>
+        <ul class="pc-feats">
+          <li>Full account structure review</li>
+          <li>Audience & targeting analysis</li>
+          <li>Pixel & tracking verification</li>
+          <li>10-point prioritised action plan</li>
+          <li>PDF report + Loom walkthrough</li>
+        </ul>
+        <a href="#contact" class="pc-btn">Get started</a>
+      </div>
+      <div class="pc hot">
+        <div class="pc-hot-tag">Most Popular</div>
+        <div class="pc-name">Campaign Setup</div>
+        <div class="pc-price">$200</div>
+        <div class="pc-period">Fixed · Meta or Google · 5-day delivery</div>
+        <ul class="pc-feats">
+          <li>Full campaign build from scratch</li>
+          <li>Pixel setup & event verification</li>
+          <li>Cold + warm + retargeting layers</li>
+          <li>Ad copy for your specific audience</li>
+          <li>7-day post-launch monitoring</li>
+        </ul>
+        <a href="#contact" class="pc-btn">Get started</a>
+      </div>
+      <div class="pc">
+        <div class="pc-name">Monthly Management</div>
+        <div class="pc-price">$400</div>
+        <div class="pc-period">Per month · up to $1,500 ad spend</div>
+        <ul class="pc-feats">
+          <li>Daily campaign monitoring</li>
+          <li>A/B testing & optimisation</li>
+          <li>Weekly plain-English reports</li>
+          <li>Retargeting campaigns</li>
+          <li>Monthly strategy review</li>
+        </ul>
+        <a href="#contact" class="pc-btn">Get started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="si">
+    <div class="contact-inner">
+      <div class="contact-info">
+        <div class="s-tag">Get in touch</div>
+        <h2>Let's talk about your <em>ads.</em></h2>
+        <p>Tell us what's not working. We'll look at your account and tell you — honestly — exactly what we see. No pitch, no pressure.</p>
+        <div class="cd">
+          <div class="cd-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div>
+            <div class="cd-lbl">Email</div>
+            <a href="mailto:ar3637399@gmail.com" style="text-decoration:none;"><div class="cd-val">ar3637399@gmail.com</div></a>
+          </div>
+        </div>
+        <div class="cd">
+          <div class="cd-icon"><svg viewBox="0 0 24 24"><path d="M21 2H3v16h5l4 4 4-4h5V2z"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="13" y2="13"/></svg></div>
+          <div>
+            <div class="cd-lbl">Upwork</div>
+            <a href="https://www.upwork.com/freelancers/abdulrehman0512" target="_blank" rel="noopener" style="text-decoration:none;"><div class="cd-val">upwork.com/fl/abdulrehman0512</div></a>
+          </div>
+        </div>
+        <div class="cd">
+          <div class="cd-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div>
+            <div class="cd-lbl">Location</div>
+            <div class="cd-val">Rahim Yar Khan, Pakistan · Available worldwide</div>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <div class="fg">
+          <label for="fname">Your name</label>
+          <input type="text" id="fname" name="name" placeholder="Jane Smith" required>
+        </div>
+        <div class="fg">
+          <label for="femail">Email address</label>
+          <input type="email" id="femail" name="email" placeholder="jane@yourstore.com" required>
+        </div>
+        <div class="fg">
+          <label for="budget">Monthly ad spend budget</label>
+          <select id="budget" name="budget">
+            <option value="">Select a range...</option>
+            <option>Under $500/month</option>
+            <option>$500 – $1,500/month</option>
+            <option>$1,500 – $5,000/month</option>
+            <option>$5,000+/month</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="message">What's not working with your ads?</label>
+          <textarea id="message" name="message" placeholder="Tell us about your current campaigns, what platform you're on, and what results you're getting..." required></textarea>
+        </div>
+        <button type="submit" class="f-submit" id="submitBtn">Send message →</button>
+        <div class="f-ok" id="formOk">Message sent! We'll reply within 24 hours.</div>
+        <div class="f-err" id="formErr">Something went wrong. Please email us directly at ar3637399@gmail.com</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span>ART</span>ifice Marketing Studio</div>
+    <ul class="footer-links">
+      <li><a href="#results">Results</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="footer-copy">&copy; 2026 ARTifice Marketing Studio · Est. 2024 · Rahim Yar Khan, Pakistan</div>
+  </div>
+</footer>
+
+<script>
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id=a.getAttribute('href').slice(1);
+    if(!id)return;
+    const el=document.getElementById(id);
+    if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+},{threshold:.12});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+// Form submit
+async function handleSubmit(e){
+  e.preventDefault();
+  const btn=document.getElementById('submitBtn');
+  btn.textContent='Sending...';btn.disabled=true;
+  const form=document.getElementById('contactForm');
+  const data=new FormData(form);
+  try{
+    const res=await fetch('https://formspree.io/f/xbdqepzp',{
+      method:'POST',body:data,headers:{'Accept':'application/json'}
+    });
+    if(res.ok){
+      document.getElementById('formOk').style.display='block';
+      btn.style.display='none';form.reset();
+    }else{throw new Error();}
+  }catch(err){
+    document.getElementById('formErr').style.display='block';
+    btn.textContent='Send message →';btn.disabled=false;
+  }
+}
+document.getElementById('contactForm').addEventListener('submit',handleSubmit);
+</script>
+</body>
+</html>
